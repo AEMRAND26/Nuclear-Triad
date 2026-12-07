@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Nuclear Triad — An Animated Explainer</title>
+  <meta name="description" content="An interactive, animated explainer of the nuclear triad: land-based missiles, ballistic missile submarines and strategic bombers.">
+  <meta name="theme-color" content="#070b18">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Skip to explanation</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Interactive explainer</p>
+    <h1>The Nuclear Triad</h1>
+    <p class="lede">Three ways to field a strategic deterrent: on land, at sea and in the air. This explainer covers what each leg does and why some states keep all three.</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Animated scene">
+      <div class="tabs" role="tablist" aria-label="Legs of the triad">
+        <button role="tab" id="tab-overview" data-leg="overview" aria-controls="panel" aria-selected="true">Overview <kbd>1</kbd></button>
+        <button role="tab" id="tab-land" data-leg="land" aria-controls="panel" aria-selected="false" tabindex="-1">Land <kbd>2</kbd></button>
+        <button role="tab" id="tab-sea" data-leg="sea" aria-controls="panel" aria-selected="false" tabindex="-1">Sea <kbd>3</kbd></button>
+        <button role="tab" id="tab-air" data-leg="air" aria-controls="panel" aria-selected="false" tabindex="-1">Air <kbd>4</kbd></button>
+      </div>
+
+      <div class="scene-wrap">
+        <svg id="scene" viewBox="0 0 1200 600" data-active="overview" role="img" aria-labelledby="scene-title scene-desc">
+          <title id="scene-title">Nuclear triad scene</title>
+          <desc id="scene-desc">A night scene. A command post on land links to a missile silo, to a submarine patrolling underwater and to a bomber circling overhead.</desc>
+
+          <defs>
+            <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#040714"/>
+              <stop offset="0.65" stop-color="#121c44"/>
+              <stop offset="1" stop-color="#26366a"/>
+            </linearGradient>
+            <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0f4467"/>
+              <stop offset="0.5" stop-color="#082a44"/>
+              <stop offset="1" stop-color="#020c18"/>
+            </linearGradient>
+            <linearGradient id="g-land" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2b3d40"/>
+              <stop offset="1" stop-color="#0e1719"/>
+            </linearGradient>
+            <radialGradient id="g-moon">
+              <stop offset="0" stop-color="#dfe6ff" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#dfe6ff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Sky -->
+          <rect width="1200" height="600" fill="url(#g-sky)"/>
+          <g id="stars" aria-hidden="true"></g>
+          <circle cx="1060" cy="88" r="70" fill="url(#g-moon)"/>
+          <circle cx="1060" cy="88" r="24" fill="#e8ecf8"/>
+
+          <!-- AIR -->
+          <g id="leg-air" class="leg hit" data-leg="air" tabindex="0" role="button" aria-label="Air leg: strategic bombers">
+            <rect class="hitbox" x="0" y="0" width="1200" height="300"/>
+            <ellipse class="orbit" cx="600" cy="150" rx="380" ry="60"/>
+            <polyline id="contrail" class="contrail" points=""/>
+            <g id="bomber">
+              <path d="M14,-1 L-14,-1 L-38,16 L-24,16 Z" fill="#141a33" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/>
+              <path d="M-58,-3 L-68,-22 L-57,-22 L-42,-4 Z" fill="#1b2240" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M-62,0 L-52,-5 L40,-5 Q60,-4 70,0 Q60,4 40,5 L-52,5 Z" fill="#1b2240" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M18,1 L-8,1 L-30,12 L-16,12 Z" fill="#1b2240" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <rect x="-20" y="8" width="14" height="4" rx="2" fill="currentColor" opacity="0.6"/>
+              <path d="M48,-3 L58,-2 L54,0 L46,0 Z" fill="currentColor" opacity="0.6"/>
+            </g>
+            <text class="leg-label" x="600" y="44" text-anchor="middle">AIR · STRATEGIC BOMBERS</text>
+          </g>
+
+          <!-- SEA -->
+          <g id="leg-sea" class="leg hit" data-leg="sea" tabindex="0" role="button" aria-label="Sea leg: ballistic missile submarines">
+            <rect x="0" y="380" width="1200" height="220" fill="url(#g-sea)"/>
+            <g id="light-rays" opacity="0.08" aria-hidden="true">
+              <path d="M760,380 L720,600 L800,600 Z" fill="#bfe8ff"/>
+              <path d="M940,380 L920,600 L1000,600 Z" fill="#bfe8ff"/>
+              <path d="M1110,380 L1110,600 L1180,600 Z" fill="#bfe8ff"/>
+            </g>
+            <path id="waves" class="waves" d=""/>
+            <g id="sonar" aria-hidden="true"></g>
+            <g id="sub">
+              <g id="sub-body">
+                <path d="M-112,-15 L-96,0 L-112,15 Z" fill="#16232c" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M-96,0 C-96,-14 -72,-16 -42,-16 L62,-16 C88,-16 104,-8 104,0 C104,8 88,16 62,16 L-42,16 C-72,16 -96,14 -96,0 Z"
+                      fill="#16232c" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14,-16 L20,-38 L46,-38 L50,-16 Z" fill="#16232c" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <g fill="currentColor" opacity="0.45">
+                  <rect x="-40" y="-14" width="8" height="3" rx="1"/>
+                  <rect x="-26" y="-14" width="8" height="3" rx="1"/>
+                  <rect x="-12" y="-14" width="8" height="3" rx="1"/>
+                  <rect x="-54" y="-14" width="8" height="3" rx="1"/>
+                </g>
+                <circle cx="80" cy="-2" r="2" fill="currentColor" opacity="0.8"/>
+              </g>
+            </g>
+            <text class="leg-label" x="920" y="584" text-anchor="middle">SEA · BALLISTIC MISSILE SUBMARINES</text>
+          </g>
+
+          <!-- LAND -->
+          <g id="leg-land" class="leg hit" data-leg="land" tabindex="0" role="button" aria-label="Land leg: intercontinental ballistic missiles in silos">
+            <path d="M0,600 L0,340 Q160,312 320,338 T580,346 L660,392 L700,600 Z" fill="url(#g-land)"/>
+            <path d="M0,340 Q160,312 320,338 T580,346 L660,392" fill="none" stroke="#4b6467" stroke-width="1.5"/>
+            <!-- silo cutaway -->
+            <g id="silo">
+              <rect x="146" y="328" width="48" height="118" fill="#081012" stroke="#3a4f53" stroke-width="1.5"/>
+              <g fill="#3a4f53" opacity="0.6">
+                <rect x="146" y="360" width="48" height="1"/>
+                <rect x="146" y="395" width="48" height="1"/>
+                <rect x="146" y="430" width="48" height="1"/>
+              </g>
+              <g id="missile">
+                <path d="M162,356 L170,336 L178,356 Z" fill="currentColor"/>
+                <rect x="162" y="356" width="16" height="78" rx="2" fill="#cdd5db"/>
+                <rect x="162" y="372" width="16" height="3" fill="currentColor" opacity="0.7"/>
+                <path d="M162,424 L155,436 L162,434 Z M178,424 L185,436 L178,434 Z" fill="#9aa6ad"/>
+              </g>
+              <rect x="132" y="320" width="76" height="9" rx="2" fill="#3c4f54"/>
+              <rect id="door-l" class="door" x="148" y="314" width="22" height="7" rx="1.5" fill="#5d7378"/>
+              <rect id="door-r" class="door" x="170" y="314" width="22" height="7" rx="1.5" fill="#5d7378"/>
+              <g stroke="#4b6467" stroke-width="1.2">
+                <line x1="104" y1="324" x2="236" y2="321"/>
+                <line x1="104" y1="316" x2="104" y2="326"/>
+                <line x1="137" y1="315" x2="137" y2="325"/>
+                <line x1="203" y1="313" x2="203" y2="323"/>
+                <line x1="236" y1="312" x2="236" y2="322"/>
+              </g>
+            </g>
+            <text class="leg-label" x="170" y="478" text-anchor="middle">LAND · ICBMs</text>
+          </g>
+
+          <!-- COMMAND -->
+          <g id="command" class="hit" data-leg="overview" tabindex="0" role="button" aria-label="Command and control: return to overview">
+            <rect x="380" y="320" width="70" height="24" rx="2" fill="#2c3d43" stroke="#4b6467"/>
+            <rect x="388" y="327" width="10" height="6" fill="#ffd77a" opacity="0.8"/>
+            <rect x="404" y="327" width="10" height="6" fill="#ffd77a" opacity="0.5"/>
+            <line x1="430" y1="320" x2="430" y2="298" stroke="#6b8489" stroke-width="2"/>
+            <g id="radar">
+              <path d="M430,296 L470,284 A42,42 0 0 1 470,308 Z" fill="var(--cmd)" opacity="0.18"/>
+              <line x1="430" y1="296" x2="470" y2="296" stroke="var(--cmd)" stroke-width="1.5"/>
+            </g>
+            <circle cx="430" cy="296" r="4" fill="var(--cmd)" filter="url(#f-glow)"/>
+            <text class="cmd-label" x="415" y="364" text-anchor="middle">COMMAND &amp; CONTROL</text>
+          </g>
+
+          <!-- C3 links -->
+          <g id="links" aria-hidden="true">
+            <path id="link-land" class="link" data-leg="land" d=""/>
+            <path id="link-sea" class="link" data-leg="sea" d=""/>
+            <path id="link-air" class="link" data-leg="air" d=""/>
+            <circle id="pulse-land" class="pulse" data-leg="land" r="3.5"/>
+            <circle id="pulse-sea" class="pulse" data-leg="sea" r="3.5"/>
+            <circle id="pulse-air" class="pulse" data-leg="air" r="3.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <button id="btn-tour" type="button" aria-pressed="false">▶ Auto tour</button>
+        <button id="btn-pause" type="button" aria-pressed="false">❚❚ Pause motion</button>
+        <span class="hint">Click part of the scene, or press <kbd>1</kbd>–<kbd>4</kbd> / <kbd>←</kbd> <kbd>→</kbd></span>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel" role="tabpanel" aria-labelledby="tab-overview" aria-live="polite" tabindex="-1"></aside>
+  </main>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">How the legs compare</h2>
+    <p class="muted">A simplified comparison of commonly cited traits. Real-world performance depends on posture, technology and doctrine.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Trait</th>
+            <th scope="col" class="c-land">Land (ICBMs)</th>
+            <th scope="col" class="c-sea">Sea (SSBNs)</th>
+            <th scope="col" class="c-air">Air (Bombers)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Speed of response</th><td data-r="3"></td><td data-r="2"></td><td data-r="1"></td></tr>
+          <tr><th scope="row">Survivability</th><td data-r="1"></td><td data-r="3"></td><td data-r="2" data-note="if dispersed or airborne"></td></tr>
+          <tr><th scope="row">Flexibility and signalling</th><td data-r="1"></td><td data-r="2"></td><td data-r="3"></td></tr>
+          <tr><th scope="row">Ease of command and control</th><td data-r="3"></td><td data-r="1"></td><td data-r="2"></td></tr>
+          <tr><th scope="row">Recallable after launch</th><td class="yn">No</td><td class="yn">No</td><td class="yn yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Educational overview drawn from general public knowledge. It is simplified for clarity and is not an authoritative or current order of battle.</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
